@@ -32,6 +32,19 @@ Third-party hosts are matched against the [Disconnect tracking protection list](
 
 `data/sites.csv` is the exact site list. `data/meta.json` records the list version and download times.
 
+## Headline results (435 analysed sites)
+
+| Measure | Result |
+|---|---|
+| Tracker request before any interaction | 77.7% (338/435) |
+| Tracker cookie before any interaction | 41.1% (179/435) |
+| Consent banner shown | 36.6% (159/435) |
+| Reject option on first layer | 24.8% (108/435) |
+| Tracking after Reject and reload | 63.1% (65/103) |
+| Same trackers after Reject as after Accept | 42.4% (42/99) |
+
+Sites returning error or bot-block pages (3 or fewer requests) are excluded from all denominators; see `results/summary.md`.
+
 ## Running it
 
 Requires Python 3.10+ (macOS or Linux).
@@ -49,7 +62,7 @@ To check the banner logic without touching real sites, serve `test/` locally (`p
 
 ## What is and is not published
 
-Published: code, the site list, the company-to-country mapping, and aggregated results (`results/`, added after the final crawl).
+Published: code, the site list, the company-to-country mapping, and aggregated results in `results/` (summary, tables and the three figures used in the paper).
 
 Not published: per-site results, raw request logs and screenshots. Per-site results name individual organisations; screenshots contain third-party images and advertising. Researchers who need the raw database for replication can contact the author.
 

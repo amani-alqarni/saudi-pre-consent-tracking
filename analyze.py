@@ -156,7 +156,8 @@ def main():
         ck = [(n, d) for n, d in db.execute("SELECT name, domain FROM cookies WHERE visit_id=?", (vid,))]
         tracker_cookies = [c for c in ck if tracker_of(c[1].lstrip("."), dmap)]
         per[site]["sector"] = "unrestricted .sa" if sector == "other-.sa" else sector
-        per[site][mode] = dict(ok=ok, banner=banner, found=found, clicked=clicked,
+        nreq = db.execute("SELECT COUNT(*) FROM requests WHERE visit_id=?", (vid,)).fetchone()[0]
+        per[site][mode] = dict(ok=ok, nreq=nreq, banner=banner, found=found, clicked=clicked,
                                trackers=trackers, third=third, cookies=len(ck),
                                tracker_cookies=len(tracker_cookies))
         if mode == "none" and ok:
@@ -175,7 +176,12 @@ def main():
                         r.get("found"), r.get("clicked"), len(r.get("trackers", {})),
                         a.get("clicked"), len(a.get("trackers", {}))])
 
-    loaded = [s for s, d in per.items() if d.get("none", {}).get("ok")]
+    # A page that made 3 or fewer requests is an error or bot-block page (validated on screenshots),
+    # not a usable homepage; such sites are reported separately and excluded from all denominators.
+    MIN_REQ = 3
+    reached = [s for s, d in per.items() if d.get("none", {}).get("ok")]
+    loaded = [s for s in reached if per[s]["none"].get("nreq", 0) > MIN_REQ]
+    blocked = [s for s in reached if s not in loaded]
     N = len(loaded)
     has = lambda s, m: bool(per[s].get(m, {}).get("trackers"))
     pre_k = sum(has(s, "none") for s in loaded)
@@ -270,10 +276,10 @@ def main():
         print("Figure error:", e)
 
     # ---------- summary ----------
-    failed = len(per) - N
+
     lines = [
         "# Crawl summary", "",
-        f"- Sites attempted: {len(per)}; loaded: {N}; failed to load: {failed}",
+        f"- Sites attempted: {len(per)}; failed to load: {len(per) - len(reached)}; error/blocked page (<= {MIN_REQ} requests): {len(blocked)}; analysed: {N}",
         f"- Tracker request before any interaction: {fmt(pre_k, N)}",
         f"- Tracker cookie set before any interaction: {fmt(ck_k, N)}",
         f"- Cookie banner detected: {fmt(banner_k, N)}",

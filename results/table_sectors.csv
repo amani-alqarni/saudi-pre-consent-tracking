@@ -1,0 +1,8 @@
+sector,tracking_pre_consent,sites,pct,ci_low,ci_high
+unrestricted .sa,151,186,81.2,75.0,86.1
+government,63,97,64.9,55.0,73.7
+commercial,72,79,91.1,82.8,95.6
+education,37,50,74.0,60.4,84.1
+non-profit,14,18,77.8,54.8,91.0
+network,1,4,25.0,4.6,69.9
+health,0,1,0.0,0,79.3
