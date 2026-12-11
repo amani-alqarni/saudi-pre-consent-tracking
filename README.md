@@ -4,7 +4,7 @@ Code and aggregated results for a network-level measurement of third-party track
 
 Author: Amani Alqarni, Department of Computer Science, College of Engineering and Computer Science, Jazan University, Jazan, Saudi Arabia (aalqarni@jazanu.edu.sa, ORCID 0000-0003-3143-3215).
 
-The accompanying paper is under preparation. Please cite it, rather than this repository, once it is published.
+The accompanying paper has been submitted to *Computers & Security* (December 2026). Please cite it, rather than this repository, once it is published.
 
 ## What the crawler does
 
@@ -41,7 +41,8 @@ Third-party hosts are matched against the [Disconnect tracking protection list](
 | Consent banner shown | 36.6% (159/435) |
 | Reject option on first layer | 24.8% (108/435) |
 | Tracking after Reject and reload | 63.1% (65/103) |
-| Same trackers after Reject as after Accept | 42.4% (42/99) |
+| All tracking stopped after Reject (paired sites that tracked) | 8.6% (6/70) |
+| Tracking before interaction, EasyPrivacy list (robustness check) | 80.7% (351/435) |
 
 Sites returning error or bot-block pages (3 or fewer requests) are excluded from all denominators; see `results/summary.md`.
 
