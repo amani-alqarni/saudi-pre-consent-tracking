@@ -4,3 +4,4 @@ maxminddb>=2.6
 scipy>=1.11
 matplotlib>=3.8
 certifi
+adblock
