@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+output/
+data/disconnect_services.json
+data/dbip-country.mmdb
+data/tld_cache/
+.DS_Store
