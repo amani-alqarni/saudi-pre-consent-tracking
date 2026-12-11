@@ -1,0 +1,9 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"></head><body><h1>جامعة</h1>
+<div id="host" style="position:fixed;bottom:0;width:100%"></div>
+<script>
+var i=new Image();i.src="https://www.google-analytics.com/collect?x=1";
+const r=document.getElementById('host').attachShadow({mode:'open'});
+r.innerHTML='<div style="background:#eee;padding:10px">ملفات تعريف الارتباط <span id="btns"></span></div>';
+setTimeout(()=>{r.getElementById('btns').innerHTML='<button id="a">قبول</button> <button id="b">رفض</button>';
+ r.getElementById('a').onclick=()=>{var j=new Image();j.src="https://connect.facebook.net/tr?ok=1";};},5000);
+</script></body></html>

@@ -1,0 +1,5 @@
+tranco_rank,domain,sector
+1,http://127.0.0.1:8769/disagree.html,commercial
+2,http://127.0.0.1:8769/shadow.html,education
+3,http://127.0.0.1:8769/footer.html,commercial
+4,http://127.0.0.1:8769/index.html,commercial

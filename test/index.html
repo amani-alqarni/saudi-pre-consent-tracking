@@ -1,0 +1,11 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>اختبار</title>
+<script>
+function load(src){var i=new Image();i.src=src;}
+load("https://www.google-analytics.com/collect?v=1&pre=1");
+function decide(ok){document.getElementById('b').remove();
+ if(ok){load("https://connect.facebook.net/tr?ok=1");load("https://doubleclick.net/x?ok=1");}
+ else {load("https://www.google-analytics.com/collect?after_reject=1");}}
+</script></head><body><h1>متجر تجريبي</h1>
+<div id="b" style="position:fixed;bottom:0;background:#eee;padding:10px">نستخدم ملفات تعريف الارتباط (الكوكيز)
+<button onclick="decide(false)">إلغاء موافقة مبدئية</button> <button onclick="decide(true)">قبول الكل</button> <button onclick="decide(false)">رفض الكل</button></div>
+</body></html>
